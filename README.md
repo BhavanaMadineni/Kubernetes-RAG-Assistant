@@ -45,21 +45,24 @@ Built using modern LLM tooling and retrieval techniques to provide **accurate, g
 
 ## 🧠 System Architecture
 
-User Query
-↓
-Hybrid Retrieval (BM25 + Vector Search)
-↓
-Cross-Encoder Reranker
-↓
-Top Relevant Context Chunks
-↓
-Prompt Injection with Citations
-↓
-LLM Answer Generation
-↓
-Streamlit Chat UI
+```mermaid
+flowchart TD
 
----
+A[User Query]
+B[Hybrid Retrieval<br/>BM25 + Vector Search]
+C[Cross Encoder Reranker<br/>BAAI/bge-reranker-base]
+D[Top Relevant Context Chunks]
+E[Prompt Injection with Citations]
+F[LLM Answer Generation<br/>Groq - openai/gpt-oss-120b]
+G[Streamlit Chat UI]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+```
 
 ## 🛠 Tech Stack
 
