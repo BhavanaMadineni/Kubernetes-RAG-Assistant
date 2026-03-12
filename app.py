@@ -72,3 +72,4 @@ for step in agent.stream(
 print("\nSources:")
 for i, src in current_sources.items():
     print(f"[{i}] {src}") 
+current_sources = []    
